@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1510" viewBox="0 0 1800 1510" role="img" aria-labelledby="title desc">
+<title id="title">ShopLedger architecture and place-order flow — CP2</title>
+<desc id="desc">Source-based architecture of the Express app: browser assets, server, four API routers, all ten business and storage modules, config.js, data/db.json, and an eight-step checkout sequence.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#53677d"/></marker><marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#b85d1b"/></marker></defs>
+<rect width="1800" height="1510" fill="#f5f7fa"/>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#172c43} .title{font-size:44px;font-weight:700}.sub{font-size:22px;fill:#4a6076}.section{font-size:17px;font-weight:700;letter-spacing:1.6px;fill:#52687d}.file{font-family:Consolas,monospace;font-size:22px;font-weight:700}.body{font-size:20px}.small{font-size:18px;fill:#4a6076}.step{font-size:23px;font-weight:700}</style>
+<text x="60" y="72" class="title">ShopLedger | Architecture</text>
+<text x="60" y="112" class="sub">CP2 · 12shra/shopledger-legacy-workshop · Based on the existing source code</text>
+<text x="60" y="169" class="section">BROWSER</text>
+<text x="415" y="169" class="section">EXPRESS SERVER</text>
+<text x="770" y="169" class="section">API ROUTERS · MOUNTED AT /api</text>
+<text x="1270" y="169" class="section">SHARED MODULES · lib/</text>
+<rect x="60" y="196" width="295" height="242" rx="14" fill="#eaf2fc" stroke="#d6dfe8" stroke-width="1.5"/>
+<text x="82" y="232" class="file">public/index.html</text>
+<text x="82" y="266" class="small">public/css/style.css</text>
+<text x="82" y="300" class="file">public/js/app.js</text>
+<text x="82" y="343" class="body">POS · Order History</text>
+<text x="82" y="374" class="body">Customer Khata</text>
+<text x="82" y="405" class="body">Inventory &amp; GST Audit</text>
+<rect x="415" y="196" width="295" height="242" rx="14" fill="#eaf2fc" stroke="#d6dfe8" stroke-width="1.5"/>
+<text x="437" y="232" class="file">server.js</text>
+<text x="437" y="270" class="body">JSON body parsing</text>
+<text x="437" y="303" class="body">Serves public/ assets</text>
+<text x="437" y="336" class="body">Mounts four routers</text>
+<text x="437" y="383" class="small">GET /orders/:id/invoice</text>
+<text x="437" y="413" class="small">store → orders → invoice</text>
+<path d="M355 264H410" fill="none" stroke="#53677d" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="365" y="250" class="small">HTTP</text>
+<path d="M710 270H739V705" fill="none" stroke="#53677d" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="770" y="196" width="440" height="116" rx="14" fill="#ffffff" stroke="#d6dfe8" stroke-width="1.5"/>
+<text x="790" y="226" class="file">routes/products.js</text>
+<text x="790" y="256" class="small">GET /products · GET /coupons</text>
+<text x="790" y="294" class="small">uses: store · inventory · tax · coupons</text>
+<path d="M739 240H765" fill="none" stroke="#53677d" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="770" y="328" width="440" height="146" rx="14" fill="#ffffff" stroke="#d6dfe8" stroke-width="1.5"/>
+<text x="790" y="358" class="file">routes/orders.js</text>
+<text x="790" y="388" class="small">GET /orders · GET /orders/:id</text>
+<text x="790" y="413" class="small">POST /orders · POST /orders/:id/cancel</text>
+<text x="790" y="433" class="small">uses: store · inventory · pricing · coupons</text>
+<text x="790" y="456" class="small">uses: orders · ledger</text>
+<path d="M739 372H765" fill="none" stroke="#53677d" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="770" y="490" width="440" height="116" rx="14" fill="#ffffff" stroke="#d6dfe8" stroke-width="1.5"/>
+<text x="790" y="520" class="file">routes/customers.js</text>
+<text x="790" y="550" class="small">GET /customers</text>
+<text x="790" y="575" class="small">POST /customers/:id/settle</text>
+<text x="790" y="588" class="small">uses: store · ledger</text>
+<path d="M739 534H765" fill="none" stroke="#53677d" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="770" y="622" width="440" height="172" rx="14" fill="#ffffff" stroke="#d6dfe8" stroke-width="1.5"/>
+<text x="790" y="652" class="file">routes/reports.js</text>
+<text x="790" y="682" class="small">GET /reports/dashboard</text>
+<text x="790" y="707" class="small">GET /reports/gst-reconciliation</text>
+<text x="790" y="732" class="small">POST /pricing/preview · GET /admin/export</text>
+<text x="790" y="776" class="small">uses: store · reports · pricing · coupons</text>
+<path d="M739 666H765" fill="none" stroke="#53677d" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1270" y="196" width="470" height="598" rx="14" fill="#ffffff" stroke="#d6dfe8" stroke-width="1.5"/>
+<text x="1290" y="227" class="file">inventory.js</text>
+<text x="1290" y="252" class="small">Sellable stock, checks, deduction, release</text>
+<text x="1290" y="284" class="file">pricing.js</text>
+<text x="1290" y="309" class="small">Totals → coupons.js + tax.js</text>
+<text x="1290" y="341" class="file">coupons.js</text>
+<text x="1290" y="366" class="small">Coupon validation and discount caps</text>
+<text x="1290" y="398" class="file">tax.js</text>
+<text x="1290" y="423" class="small">HSN slabs and CGST / SGST split</text>
+<text x="1290" y="455" class="file">orders.js</text>
+<text x="1290" y="480" class="small">Create, list, cancel → inventory / ledger / dates</text>
+<text x="1290" y="512" class="file">ledger.js</text>
+<text x="1290" y="537" class="small">Credit accounts and settlements → dates</text>
+<text x="1290" y="569" class="file">dates.js</text>
+<text x="1290" y="594" class="small">Date formatting and fiscal year</text>
+<text x="1290" y="626" class="file">invoice.js</text>
+<text x="1290" y="651" class="small">Printable invoice figures and HTML</text>
+<text x="1290" y="683" class="file">reports.js</text>
+<text x="1290" y="708" class="small">Dashboard / GST → inventory / ledger / invoice</text>
+<text x="1290" y="740" class="file">store.js</text>
+<text x="1290" y="765" class="small">Synchronous JSON read, write, audit log</text>
+<path d="M1210 469H1264" fill="none" stroke="#53677d" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="60" y="480" width="650" height="140" rx="14" fill="#edf5f1" stroke="#d6dfe8" stroke-width="1.5"/>
+<text x="82" y="517" class="file">config.js</text>
+<text x="82" y="554" class="body">Shop details · port · coupons · GST slabs · inventory settings</text>
+<text x="82" y="588" class="small">Read by server, reports router, inventory, coupons, tax and invoice.</text>
+<rect x="60" y="654" width="650" height="140" rx="14" fill="#edf5f1" stroke="#d6dfe8" stroke-width="1.5"/>
+<text x="82" y="691" class="file">data/db.json</text>
+<text x="82" y="728" class="body">Products · orders · customers · settlements · audit log · IDs</text>
+<text x="82" y="763" class="small">Persisted through lib/store.js; domain functions use in-memory data.</text>
+<path d="M1505 794V839H385V800" fill="none" stroke="#53677d" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="850" y="829" class="small">lib/store.js reads / writes the JSON file</text>
+<text x="60" y="899" class="section">PLACING AN ORDER · POST /api/orders</text>
+<text x="60" y="935" class="sub">The browser submits product IDs and quantities; the server resolves prices from its database.</text>
+<rect x="60" y="970" width="390" height="166" rx="14" fill="#fff8ef" stroke="#ebcfad" stroke-width="1.5"/>
+<text x="80" y="1005" class="step">1  Read &amp; resolve</text>
+<text x="80" y="1048" class="small">store.read() · inventory.find()</text>
+<text x="80" y="1089" class="small">Build items from product records.</text>
+<rect x="490" y="970" width="390" height="166" rx="14" fill="#fff8ef" stroke="#ebcfad" stroke-width="1.5"/>
+<text x="510" y="1005" class="step">2  Check stock</text>
+<text x="510" y="1048" class="small">inventory.check()</text>
+<text x="510" y="1089" class="small">Reject insufficient sellable stock.</text>
+<rect x="920" y="970" width="390" height="166" rx="14" fill="#fff8ef" stroke="#ebcfad" stroke-width="1.5"/>
+<text x="940" y="1005" class="step">3  Validate coupon</text>
+<text x="940" y="1048" class="small">coupons.normalizeCode() / validate()</text>
+<text x="940" y="1089" class="small">Check status and minimum subtotal.</text>
+<rect x="1350" y="970" width="390" height="166" rx="14" fill="#fff8ef" stroke="#ebcfad" stroke-width="1.5"/>
+<text x="1370" y="1005" class="step">4  Calculate totals</text>
+<text x="1370" y="1048" class="small">pricing.computeTotals()</text>
+<text x="1370" y="1089" class="small">Uses coupons.js and tax.js.</text>
+<rect x="1350" y="1186" width="390" height="166" rx="14" fill="#fff8ef" stroke="#ebcfad" stroke-width="1.5"/>
+<text x="1370" y="1221" class="step">5  Check customer credit</text>
+<text x="1370" y="1264" class="small">ledger.chargeOrderToKhata()</text>
+<text x="1370" y="1305" class="small">Only for Khata payment mode.</text>
+<rect x="920" y="1186" width="390" height="166" rx="14" fill="#fff8ef" stroke="#ebcfad" stroke-width="1.5"/>
+<text x="940" y="1221" class="step">6  Deduct physical stock</text>
+<text x="940" y="1264" class="small">inventory.reserve()</text>
+<text x="940" y="1305" class="small">Mutates the in-memory products.</text>
+<rect x="490" y="1186" width="390" height="166" rx="14" fill="#fff8ef" stroke="#ebcfad" stroke-width="1.5"/>
+<text x="510" y="1221" class="step">7  Record order</text>
+<text x="510" y="1264" class="small">orders.add() → dates.today()</text>
+<text x="510" y="1305" class="small">Assign ID and retain billed totals.</text>
+<rect x="60" y="1186" width="390" height="166" rx="14" fill="#fff8ef" stroke="#ebcfad" stroke-width="1.5"/>
+<text x="80" y="1221" class="step">8  Persist &amp; respond</text>
+<text x="80" y="1264" class="small">store.appendAudit() / write()</text>
+<text x="80" y="1305" class="small">Save db.json; return HTTP 201 JSON.</text>
+<path d="M450 1053H484" fill="none" stroke="#b85d1b" stroke-width="3" marker-end="url(#orange)"/>
+<path d="M880 1053H914" fill="none" stroke="#b85d1b" stroke-width="3" marker-end="url(#orange)"/>
+<path d="M1310 1053H1344" fill="none" stroke="#b85d1b" stroke-width="3" marker-end="url(#orange)"/>
+<path d="M1545 1136V1180" fill="none" stroke="#b85d1b" stroke-width="3" marker-end="url(#orange)"/>
+<path d="M1350 1269H1316" fill="none" stroke="#b85d1b" stroke-width="3" marker-end="url(#orange)"/>
+<path d="M920 1269H886" fill="none" stroke="#b85d1b" stroke-width="3" marker-end="url(#orange)"/>
+<path d="M490 1269H456" fill="none" stroke="#b85d1b" stroke-width="3" marker-end="url(#orange)"/>
+<text x="60" y="1417" class="small">Validation failures return early before stock deduction and database persistence.</text>
+<text x="60" y="1450" class="small">Printed invoices follow a separate path: GET /orders/:id/invoice → invoice.render(order).</text>
+<text x="60" y="1483" class="small">Architecture reflects current code, including existing behaviour; no application logic was changed.</text>
+</svg>
