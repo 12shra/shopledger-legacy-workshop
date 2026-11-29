@@ -68,7 +68,7 @@
 <text x="1290" y="569" class="file">dates.js</text>
 <text x="1290" y="594" class="small">Date formatting and fiscal year</text>
 <text x="1290" y="626" class="file">invoice.js</text>
-<text x="1290" y="651" class="small">Printable invoice figures and HTML</text>
+<text x="1290" y="651" class="small">Printable figures and HTML → pricing.js</text>
 <text x="1290" y="683" class="file">reports.js</text>
 <text x="1290" y="708" class="small">Dashboard / GST → inventory / ledger / invoice</text>
 <text x="1290" y="740" class="file">store.js</text>
