@@ -21,33 +21,34 @@ test('18% items without coupons retain their billed total', () => {
   assert.equal(figures.cgst + figures.sgst, figures.tax);
 });
 
-test('CURRENT BEHAVIOUR: HSN 5% items fall back to 18% on invoices', () => {
+test('HSN 5% items use their tax slab on invoices', () => {
   const figures = invoice.computeInvoiceFigures(order([{ name: 'Rice', hsn: '1006', price: 100, qty: 1 }]));
-  assert.equal(figures.tax, 18);
-  assert.equal(figures.rows[0].gstPercent, 18);
-  assert.equal(figures.total, 118);
+  assert.equal(figures.tax, 5);
+  assert.equal(figures.rows[0].gstPercent, 5);
+  assert.equal(figures.total, 105);
 });
 
-test('CURRENT BEHAVIOUR: SAVE10 taxes before discount and discounts the tax', () => {
+test('order 1002: SAVE10 discounts the subtotal before computing GST', () => {
   const figures = invoice.computeInvoiceFigures(order([
     { name: 'Rice', hsn: '1006', price: 640, qty: 1 },
     { name: 'Oil', hsn: '1512', price: 190, qty: 2 }
   ], 'SAVE10'));
-  assert.equal(figures.discount, 120.36);
-  assert.equal(figures.tax, 183.6);
-  assert.equal(figures.total, 1083.24);
+  assert.equal(figures.discount, 102);
+  assert.equal(figures.tax, 45.9);
+  assert.equal(figures.total, 963.9);
 });
 
-test('CURRENT BEHAVIOUR: SAVE10 ignores the 150 rupee discount cap', () => {
+test('order 1004: SAVE10 respects the 150 rupee discount cap', () => {
   const figures = invoice.computeInvoiceFigures(order([{ name: 'Oil', hsn: '1508', price: 1120, qty: 2 }], 'SAVE10'));
-  assert.equal(figures.discount, 264.32);
-  assert.equal(figures.total, 2378.88);
+  assert.equal(figures.discount, 150);
+  assert.equal(figures.tax, 104.5);
+  assert.equal(figures.total, 2194.5);
 });
 
-test('CURRENT BEHAVIOUR: expired coupon is still applied to invoices', () => {
+test('expired coupons are not applied to invoices', () => {
   const figures = invoice.computeInvoiceFigures(order([{ name: 'Tea', hsn: '0902', price: 1000, qty: 1 }], 'DIWALI20'));
-  assert.equal(figures.discount, 236);
-  assert.equal(figures.total, 944);
+  assert.equal(figures.discount, 0);
+  assert.equal(figures.total, 1180);
 });
 
 test('invoice rendering escapes names and customer text', () => {
